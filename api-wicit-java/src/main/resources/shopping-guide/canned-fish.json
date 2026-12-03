@@ -1,0 +1,27 @@
+{
+  "slug": "canned-fish",
+  "name": "Canned Fish",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/CannedFish",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose the fish and can size listed below. Any brand, regular or low sodium.",
+    "items": [
+      "Chunk light tuna: plain, in water, in a 5 oz can.",
+      "Pink salmon: plain, in water, in a 5, 6, or 14.75 oz can.",
+      "Sardines: in water, mustard, or tomato sauce, in a 5.5 or 15 oz can."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Fish packed in oil, pouches, or plastic tubs. Kits, organic fish, solid white or albacore tuna, and specialty salmon such as smoked or sockeye.",
+    "Sardines in other sauces and any other variety, flavor, or size."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/Index/canned-fish.png",
+      "alt": "Canned Fish"
+    }
+  ],
+  "brands": []
+}

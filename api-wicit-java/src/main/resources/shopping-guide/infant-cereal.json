@@ -1,0 +1,74 @@
+{
+  "slug": "infant-cereal",
+  "name": "Infant Cereal",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/InfantCereal",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose a listed infant cereal in an 8 or 16 oz container.",
+    "items": []
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Infant rice cereal and other unlisted brands, varieties, or sizes.",
+    "Infant cereal with added formula, milk, produce, DHA, probiotics, sugar, or sweeteners."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantCereal/Infant-cereal.png",
+      "alt": "Infant Cereal"
+    }
+  ],
+  "brands": [],
+  "productGroups": [
+    {
+      "name": "Infant cereal",
+      "description": "8 or 16 oz containers.",
+      "products": [
+        {
+          "name": "Early On",
+          "details": [
+            "Multigrain",
+            "Multigrain Organic",
+            "Oatmeal Single Grain",
+            "Oatmeal Single Grain Organic"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantCereal/EarlyOn.jpg"
+        },
+        {
+          "name": "Earth’s Best Organic",
+          "details": [
+            "Whole Grain Multi-Grain"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantCereal/EarthsBest.png"
+        },
+        {
+          "name": "Gerber",
+          "details": [
+            "Gluten Free Oatmeal",
+            "Multigrain",
+            "Oatmeal",
+            "Organic Oatmeal"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantCereal/Gerber.jpeg"
+        },
+        {
+          "name": "MIJA",
+          "details": [
+            "Organic Multi-Grain",
+            "Organic Oatmeal"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantCereal/MIJA.png"
+        },
+        {
+          "name": "Mom’s Organic Choice",
+          "details": [
+            "Whole Grain Multi-Grain",
+            "Whole Grain Oatmeal"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantCereal/moms-organic-choice.png"
+        }
+      ]
+    }
+  ]
+}

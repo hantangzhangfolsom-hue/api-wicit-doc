@@ -1,0 +1,72 @@
+{
+  "slug": "tofu",
+  "name": "Tofu",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/Tofu",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose a listed brand and variety of packaged tofu. Multipacks are allowed.",
+    "items": []
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Bulk, cubed, dried, baked, or fried tofu.",
+    "Tofu with added sodium, fats, oils, sugars, sweeteners, seasonings, or flavorings. Other package sizes, brands, or textures."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/Tofu/tofuv2.png",
+      "alt": "Tofu box"
+    }
+  ],
+  "brands": [],
+  "productGroups": [
+    {
+      "name": "Packaged tofu",
+      "description": "",
+      "products": [
+        {
+          "name": "Azumaya",
+          "details": [
+            "Firm",
+            "Extra Firm"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Tofu/AzumayaLogo.png"
+        },
+        {
+          "name": "Franklin Farms",
+          "details": [
+            "Soft",
+            "Medium Firm",
+            "Firm",
+            "Extra Firm"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Tofu/Franklin-farms-logo.png"
+        },
+        {
+          "name": "House Foods",
+          "details": [
+            "Premium Medium Firm",
+            "Premium Firm",
+            "Premium Extra Firm"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Tofu/HouseFoods-logo.png"
+        },
+        {
+          "name": "O Organics",
+          "details": [
+            "Super Firm"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Tofu/OOrganicsLogo4C-Spot.jpg"
+        },
+        {
+          "name": "Wo Chong",
+          "details": [
+            "Organic Firm"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Tofu/WoChonglogo.png"
+        }
+      ]
+    }
+  ]
+}

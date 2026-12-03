@@ -1,0 +1,279 @@
+{
+  "slug": "whole-grains",
+  "name": "Whole Grains",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/WholeGrains",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Check the package size and type. Tortillas and pasta must also match an approved brand.",
+    "items": [
+      "12–48 oz breads, buns, rolls, English muffins, bagels, and pitas with 100% whole wheat on the front label.",
+      "12–48 oz of approved soft corn tortillas or whole wheat tortillas, or 16 oz of approved whole wheat pasta.",
+      "12–48 oz of brown rice, bulgur, corn masa flour, oats, whole grain barley, or whole grain cornmeal. Organic bulgur and whole grain barley are allowed."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Ready-to-serve or mixed rice, flavored or single-serve oatmeal packets, pearled barley, grits, polenta, and frozen, refrigerated, homemade, or bulk grains.",
+    "Grains with added ingredients such as salt, sugar, fat, fruit, nuts, spices, or sweeteners. Organic varieties other than the permitted bulgur and barley."
+  ],
+  "helpfulHints": {
+    "description": "Check the official guide for more details on labeling and ingredients.",
+    "items": [],
+    "note": ""
+  },
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/whole-grains.png",
+      "alt": "Whole grains examples"
+    }
+  ],
+  "brands": [],
+  "productGroups": [
+    {
+      "name": "Corn tortillas",
+      "description": "12–48 oz packages. Soft, yellow or white.",
+      "products": [
+        {
+          "name": "Chavez Supermarket",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/ChavezSupermarket.png"
+        },
+        {
+          "name": "Don Pancho",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/DonPancho.png"
+        },
+        {
+          "name": "Early On",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/EarlyOn.jpeg"
+        },
+        {
+          "name": "El Comal",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/ElComal.png"
+        },
+        {
+          "name": "El Super",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/ElSuper.png"
+        },
+        {
+          "name": "Essential Everyday",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/EssentialEveryday.png"
+        },
+        {
+          "name": "First Street",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/first-street.png"
+        },
+        {
+          "name": "Goya",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/goya.jpg"
+        },
+        {
+          "name": "Great Value",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/GreatValue.png"
+        },
+        {
+          "name": "Guerrero",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/Guerrero.jpeg"
+        },
+        {
+          "name": "IGA",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/IGA.png"
+        },
+        {
+          "name": "La Banderita",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/LaBanderita.png"
+        },
+        {
+          "name": "La Burrita",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/LaBurrita.png"
+        },
+        {
+          "name": "La Tapatia",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/La-Tapatia.jpeg"
+        },
+        {
+          "name": "Mission",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/Mission.png"
+        },
+        {
+          "name": "Ozuna",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/Ozuna.png"
+        },
+        {
+          "name": "Raley's",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Raleys.png"
+        },
+        {
+          "name": "Rancho Gonzalez",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/Rancho-Genzalez.jpeg"
+        },
+        {
+          "name": "Romero’s",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/Romeros.png"
+        },
+        {
+          "name": "Signature Select",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/signature-select.jpg"
+        },
+        {
+          "name": "Sol De Oro",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/SolDeOro.png"
+        },
+        {
+          "name": "Sunny Select",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/Sunny-select.png"
+        },
+        {
+          "name": "Tortilleria Santacruz",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/TortilleriaSantacruz.png"
+        },
+        {
+          "name": "Vallarta",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/CornTortillas/Vallarta.png"
+        }
+      ]
+    },
+    {
+      "name": "Whole wheat tortillas",
+      "description": "12–48 oz packages.",
+      "products": [
+        {
+          "name": "Chi Chi's",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/ChiChis.png"
+        },
+        {
+          "name": "Don Pancho",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/DonPancho.png"
+        },
+        {
+          "name": "Early On",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/EarlyOn.jpeg"
+        },
+        {
+          "name": "El Comal",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/ElComal.png"
+        },
+        {
+          "name": "Essential Everyday",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/EssentialEveryday.png"
+        },
+        {
+          "name": "Goya",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Goya.png"
+        },
+        {
+          "name": "Great Value",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/GreatValue.png"
+        },
+        {
+          "name": "Guerrero",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Guerrero.jpeg"
+        },
+        {
+          "name": "Kroger",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Kroger.png"
+        },
+        {
+          "name": "La Banderita",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/LaBanderita.png"
+        },
+        {
+          "name": "Mission",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Mission.png"
+        },
+        {
+          "name": "Northgate Market",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/northgate-market.png"
+        },
+        {
+          "name": "Ozuna",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Ozuna.png"
+        },
+        {
+          "name": "Raley's",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Raleys.png"
+        },
+        {
+          "name": "Romero’s",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Romeros.png"
+        },
+        {
+          "name": "Signature Select",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/signature-select.jpg"
+        },
+        {
+          "name": "Tortilleria Santacruz",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/TortilleriaSantacruz.png"
+        },
+        {
+          "name": "Vallarta",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Vallarta.png"
+        }
+      ]
+    },
+    {
+      "name": "Whole wheat pasta",
+      "description": "16 oz packages. Any shape.",
+      "products": [
+        {
+          "name": "Allegra",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/Allegra.png"
+        },
+        {
+          "name": "Barilla",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/Barilla.png"
+        },
+        {
+          "name": "Essential Everyday",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/EssentialEveryday.png"
+        },
+        {
+          "name": "Full Circle Market",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/Full-circle-market.jpeg"
+        },
+        {
+          "name": "Good & Gather",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/GoodAndGather.png"
+        },
+        {
+          "name": "Great Value",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/GreatValue.png"
+        },
+        {
+          "name": "Kroger",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwTortillas/Kroger.png"
+        },
+        {
+          "name": "O Organics",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/OOrganics.jpg"
+        },
+        {
+          "name": "Raley’s",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/Raleys.png"
+        },
+        {
+          "name": "Ronzoni Healthy Harvest",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/RonzoniHealthyHarvest.png"
+        },
+        {
+          "name": "Signature Select",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/signature-select.jpeg"
+        },
+        {
+          "name": "Simple Truth",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/SimpleTruth.png"
+        },
+        {
+          "name": "Stater Brothers",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/StaterBrothers.png"
+        },
+        {
+          "name": "Wild Harvest Organic",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/WildHarvestOrganic.png"
+        },
+        {
+          "name": "WinCo Foods",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/WholeGrains/WwPasta/WinCoFoods.png"
+        }
+      ]
+    }
+  ]
+}

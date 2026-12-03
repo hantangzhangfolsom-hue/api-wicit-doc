@@ -1,0 +1,127 @@
+{
+  "slug": "plant-based-milk",
+  "name": "Plant-Based Milk Alternatives",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/PlantBasedMilk",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose an approved variety and package size. Multipacks are allowed.",
+    "items": []
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Light, lowfat, nonfat, fat-free, and organic alternatives. Other brands, sizes, types, and flavors."
+  ],
+  "helpfulHints": {
+    "description": "Check whether the listed package is refrigerated or shelf-stable.",
+    "items": [],
+    "note": ""
+  },
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/Index/plant-based-milks.png",
+      "alt": "Plant based milk carton"
+    }
+  ],
+  "brands": [],
+  "productGroups": [
+    {
+      "name": "Soy milk",
+      "description": "",
+      "products": [
+        {
+          "name": "8th Continent Soymilk Original",
+          "details": [
+            "Refrigerated half gallons"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/8th_continent-logo.png"
+        },
+        {
+          "name": "bettergoods Plant-Based Soymilk Original",
+          "details": [
+            "Refrigerated half gallons"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/bettergoods-logo.jpg"
+        },
+        {
+          "name": "Pacific Foods Ultra Soy Milk Original",
+          "details": [
+            "Shelf-stable quarts"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Pacific-foods-logo.png"
+        },
+        {
+          "name": "Silk Original Soy",
+          "details": [
+            "Refrigerated half gallons",
+            "Shelf-stable quarts"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Silk-logo.png"
+        },
+        {
+          "name": "Silk Unsweet Soy",
+          "details": [
+            "Refrigerated half gallons"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Silk-logo.png"
+        },
+        {
+          "name": "Silk Vanilla Soy",
+          "details": [
+            "Refrigerated half gallons",
+            "Shelf-stable quarts"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Silk-logo.png"
+        }
+      ]
+    },
+    {
+      "name": "Pea milk",
+      "description": "",
+      "products": [
+        {
+          "name": "Ripple Kids Original Plant-Based Milk",
+          "details": [
+            "Refrigerated 48 oz containers",
+            "Shelf-stable quarts"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Ripple-Logo.jpg"
+        },
+        {
+          "name": "Ripple Kids Unsweetened Original Plant-Based Milk",
+          "details": [
+            "Refrigerated 48 oz containers"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Ripple-Logo.jpg"
+        },
+        {
+          "name": "Ripple Original Plant-Based Milk",
+          "details": [
+            "Refrigerated 48 oz containers",
+            "Shelf-stable quarts"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Ripple-Logo.jpg"
+        },
+        {
+          "name": "Ripple Unsweetened Original Plant-Based Milk",
+          "details": [
+            "Refrigerated 48 oz containers"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Ripple-Logo.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Oat milk blends",
+      "description": "",
+      "products": [
+        {
+          "name": "Silk Kids Original Oatmilk Blend",
+          "details": [
+            "Refrigerated 59 oz containers"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/PlantBasedMilk/Silk-logo.png"
+        }
+      ]
+    }
+  ]
+}

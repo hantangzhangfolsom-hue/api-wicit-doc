@@ -1,0 +1,22 @@
+{
+  "slug": "eggs",
+  "name": "Eggs",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/Eggs",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose a carton of 12 large white cage-free chicken eggs. Any brand is allowed.",
+    "items": []
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Other sizes, colors, quantities, or types. Liquid, powdered, organic, pastured, or nutrient-enriched eggs."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/Eggs/Eggs.png",
+      "alt": "Egg carton"
+    }
+  ],
+  "brands": []
+}

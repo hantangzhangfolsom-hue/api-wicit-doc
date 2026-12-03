@@ -1,0 +1,34 @@
+{
+  "slug": "fruits-and-vegetables",
+  "name": "Fruits and Vegetables",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/FruitsAndVegetables",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Organic produce is allowed. Check the rules for the form you buy.",
+    "items": [
+      "Fresh: whole or cut produce, plain bagged produce and salads, and fresh herbs.",
+      "Canned fruit: packed in juice or water without added sugar. Natural, unsweetened, or cinnamon applesauce can qualify.",
+      "Canned vegetables: regular or low sodium. Plain tomato products and sweet potatoes without sugar or syrup can qualify.",
+      "Frozen: plain fruits and vegetables or blends of the two. Frozen beans are allowed.",
+      "Dried fruit: packaged dried or freeze-dried fruit without added fat, oil, sugar, or flavors."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Salad kits with dressings or toppings, deli produce, fruit baskets, seeds, and potted plants.",
+    "Canned fruit in syrup, pie filling, and home-canned produce. Pickled, creamed, or sauced vegetables.",
+    "Breaded frozen vegetables, prepared potatoes, dried vegetables or herbs, fruit snacks, and trail mix."
+  ],
+  "helpfulHints": {
+    "description": "The official guide has separate rules for fresh, canned, frozen, and dried produce. Check its ingredient exclusions for the form you’re buying.",
+    "items": [],
+    "note": ""
+  },
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/FruitsAndVegetables/FruitsAndVegtables.png",
+      "alt": "Fruits and Vegetables"
+    }
+  ],
+  "brands": []
+}

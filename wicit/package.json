@@ -11,8 +11,10 @@
     "prepare": "vp config"
   },
   "dependencies": {
+    "@zxing/library": "^0.23.0",
     "bootstrap": "6.0.0-alpha.1",
-    "leaflet": "1.9.4"
+    "leaflet": "1.9.4",
+    "osrm-text-instructions": "^0.15.0"
   },
   "devDependencies": {
     "sass": "^1.105.2",

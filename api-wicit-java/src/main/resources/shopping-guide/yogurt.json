@@ -1,0 +1,174 @@
+{
+  "slug": "yogurt",
+  "name": "Yogurt",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/Yogurt",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose a 32 oz container of an approved cow’s milk yogurt.",
+    "items": []
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Greek, drinkable, lactose-free, plant-based, goat’s milk, or organic yogurt.",
+    "Yogurt with mix-ins or artificial, reduced-calorie, or no-calorie sweeteners. Other brands, sizes, flavors, or fat levels."
+  ],
+  "helpfulHints": {
+    "description": "Check the flavor and fat level together before you buy.",
+    "items": [],
+    "note": ""
+  },
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Yogurt-HeaderIcon.png",
+      "alt": "Yogurt tub"
+    }
+  ],
+  "brands": [],
+  "productGroups": [
+    {
+      "name": "Cow’s milk yogurt",
+      "description": "32 oz containers. Match the fat level in your WIC Food Balance.",
+      "products": [
+        {
+          "name": "Alta Dena",
+          "details": [
+            "Plain (nonfat, lowfat, or whole)",
+            "Strawberry (lowfat)",
+            "Vanilla (lowfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Alta-dena-logo.jpg"
+        },
+        {
+          "name": "Berkeley Farms",
+          "details": [
+            "Peach (lowfat)",
+            "Plain (lowfat)",
+            "Strawberry (lowfat)",
+            "Vanilla (lowfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Berkeley-farms-logo.png"
+        },
+        {
+          "name": "Best Yet",
+          "details": [
+            "Plain (nonfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Best-yet-logo.png"
+        },
+        {
+          "name": "Brown Cow",
+          "details": [
+            "Cream Top Plain (whole)",
+            "Cream Top Vanilla (whole)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Brown-cow-logo.png"
+        },
+        {
+          "name": "Dannon",
+          "details": [
+            "Plain (nonfat, lowfat, or whole)",
+            "Vanilla (low fat or whole)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Dannon-logo.jpg"
+        },
+        {
+          "name": "Early On",
+          "details": [
+            "Strawberry (lowfat or whole)",
+            "Vanilla (lowfat or whole)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Early-On-logo.jpg"
+        },
+        {
+          "name": "Essential Everyday",
+          "details": [
+            "Plain (nonfat or lowfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/EssentialEverydayLogo.png"
+        },
+        {
+          "name": "Great Value",
+          "details": [
+            "Plain (nonfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Great-value-logo.png"
+        },
+        {
+          "name": "Kroger",
+          "details": [
+            "Plain (lowfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Kroger-logo.jpg"
+        },
+        {
+          "name": "LALA",
+          "details": [
+            "Mango (low fat)",
+            "Plain (low fat)",
+            "Strawberry (low fat)",
+            "Vanilla (low fat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Lalalogo.png"
+        },
+        {
+          "name": "Lucerne",
+          "details": [
+            "Peach (lowfat)",
+            "Plain (nonfat or whole)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Lucerne-logo.jpg"
+        },
+        {
+          "name": "Mountain High",
+          "details": [
+            "Plain (fat free, low fat, or whole)",
+            "Strawberry (whole)",
+            "Vanilla (low fat or whole)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Mountain-high-logo.png"
+        },
+        {
+          "name": "Nancy’s",
+          "details": [
+            "Probiotic Plain (nonfat or lowfat)",
+            "Probiotic Vanilla (nonfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Nancys-logo.jpg"
+        },
+        {
+          "name": "Stater Bros.",
+          "details": [
+            "Plain (fat free)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Stater-bros-logo.jpg"
+        },
+        {
+          "name": "Sunnyside Farms",
+          "details": [
+            "Original Plain (lowfat)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/Sunnyside-farms-logo.png"
+        },
+        {
+          "name": "WinCo Foods",
+          "details": [
+            "Plain (nonfat or whole)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/WinCo-foods-logo.png"
+        },
+        {
+          "name": "Yoplait",
+          "details": [
+            "Original Blueberry (low fat)",
+            "Original Harvest Peach (low fat)",
+            "Original Strawberry (low fat)",
+            "Original Strawberry Banana (low fat)",
+            "Original Vanilla (low fat)",
+            "Plain (fat free)"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/Yogurt/YoplaitLogo.png"
+        }
+      ]
+    }
+  ]
+}

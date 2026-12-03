@@ -1,0 +1,25 @@
+{
+  "slug": "peanut-butter",
+  "name": "Peanut Butter",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/PeanutButter",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose plain peanut butter in a 16–18 oz container. Any brand and texture is allowed.",
+    "items": [
+      "Natural or old-fashioned peanut butter. Regular or low sodium and regular or low sugar."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Organic, reduced-fat, honey-roasted, or grind-your-own peanut butter and peanut butter spreads.",
+    "Added flavors, mix-ins, supplements, or artificial, reduced-calorie, or no-calorie sweeteners."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/PeanutButter/PeanutButter.png",
+      "alt": "Peanut Butter Jar"
+    }
+  ],
+  "brands": []
+}

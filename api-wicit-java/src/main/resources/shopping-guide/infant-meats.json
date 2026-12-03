@@ -1,0 +1,41 @@
+{
+  "slug": "infant-meats",
+  "name": "Infant Meats",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/InfantMeats",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose a listed brand in 2.5 oz containers. Broth or gravy, multipacks, and organic options are allowed.",
+    "items": [
+      "Beech-Nut, Gerber, and Mom’s Organic Choice."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Pouches, toddler meals, infant dinners, meats mixed with produce or grains, and products with added salt, sugar, spices, fiber, DHA, or sweeteners."
+  ],
+  "helpfulHints": {
+    "description": "California WIC offers infant meats for babies who don’t receive formula through WIC.",
+    "items": [],
+    "note": ""
+  },
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantMeats/InfantMeat.png",
+      "alt": "Infant Meats"
+    }
+  ],
+  "brands": [
+    {
+      "name": "Beech-Nut",
+      "logoUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantMeats/Beech-Nut.jpeg"
+    },
+    {
+      "name": "Gerber",
+      "logoUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantMeats/Gerber.jpeg"
+    },
+    {
+      "name": "Mom’s Organic Choice",
+      "logoUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantMeats/moms-organic-choice.png"
+    }
+  ]
+}

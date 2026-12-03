@@ -7,7 +7,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * Lets the WICit frontend call the API from another origin: GitHub Pages, findwic.com, or the Vite
- * dev server. The API is read-only, so only safe methods are allowed.
+ * dev server. Address lookup uses POST to keep addresses out of the request URL.
  */
 @Configuration
 @EnableConfigurationProperties(CorsProperties.class)
@@ -26,6 +26,10 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/directions/address")
+                .allowedOriginPatterns(corsProperties.allowedOriginPatterns().toArray(String[]::new))
+                .allowedMethods("POST", "OPTIONS")
+                .maxAge(3600);
         registry.addMapping("/api/**")
                 .allowedOriginPatterns(corsProperties.allowedOriginPatterns().toArray(String[]::new))
                 .allowedMethods("GET", "HEAD", "OPTIONS")

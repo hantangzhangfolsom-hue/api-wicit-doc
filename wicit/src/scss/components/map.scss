@@ -6,20 +6,14 @@ body.map {
   background-image: none;
   #header {
     z-index: 2;
-    position: absolute;
-    background-image: none;
-    background-color: transparent;
+    position: relative;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+      $bg-image center center / cover;
     box-shadow: 0 3px rgba(0, 0, 0, 0.2);
     overflow: hidden;
-    &::before {
-      content: "";
-      position: absolute;
-      inset: -24px;
-      background:
-        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-        $bg-image center center / cover;
-      filter: blur(12px);
-      z-index: -1;
+    & > div {
+      background: transparent;
     }
   }
   #app,
@@ -179,4 +173,222 @@ body.map {
 }
 .marker-cluster span {
   line-height: 30px;
+}
+
+body.map {
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+  }
+  #header {
+    flex: 0 0 auto;
+  }
+  #main-content {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+  #footer {
+    display: none;
+  }
+}
+
+.store-map-layout {
+  display: flex;
+  height: 100%;
+  #map-container {
+    flex: 1;
+    min-width: 0;
+  }
+  .leaflet-bottom.leaflet-right {
+    position: absolute !important;
+  }
+}
+
+.store-panel {
+  width: 340px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: #fff;
+  color: $brand-text;
+  padding: 20px;
+  h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  button {
+    background: #fff;
+    border: 1px solid #777;
+    border-radius: 4px;
+    padding: 8px 10px;
+    color: #444;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #366da4;
+    outline-offset: 3px;
+  }
+  #store-locate {
+    margin-bottom: 16px;
+  }
+}
+
+.store-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    padding: 18px 0;
+    border-top: 1px solid #ddd;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+.store-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  body.map #app {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .store-map-layout {
+    flex-direction: column;
+    #map-container {
+      flex: none;
+      height: 45dvh;
+      min-height: 280px;
+    }
+  }
+  .store-panel {
+    width: 100%;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+}
+
+.store-panel #map-location-type {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0 20px;
+  background: #fff;
+  color: #444;
+  border: 1px solid #777;
+  border-radius: 4px;
+}
+.wic-office-marker {
+  background: #633c83;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  text-align: center;
+  font: bold 18px/26px sans-serif;
+  box-shadow: 0 2px 4px #444;
+}
+.office-hours {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.office-hours summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
+.office-hours p {
+  white-space: pre-line;
+  padding-top: 10px;
+}
+.store-panel #office-source {
+  font-size: 12px;
+}
+
+.store-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  button {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    text-transform: none;
+  }
+}
+
+.leaflet-popup .directions button,
+.map-directions button {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  text-transform: none;
+}
+
+.map-directions {
+  h2 {
+    margin-block: 20px 12px;
+  }
+  h3 {
+    margin-block: 20px 10px;
+    font-size: 17px;
+  }
+  input,
+  select {
+    margin-block: 6px 10px;
+  }
+  [type="submit"] {
+    color: #fff;
+    background: #4b5926;
+    border-color: #4b5926;
+  }
+  [type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.directions-destination span {
+  display: block;
+  margin-top: 3px;
+}
+
+.directions-status:not(:empty) {
+  margin: 16px 0 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #27375b;
+  background: #edf2fc;
+  font-weight: 700;
+}
+
+.directions-steps {
+  padding-inline-start: 24px;
+  li {
+    padding: 8px 0;
+    border-bottom: 1px solid #e3e5e7;
+  }
+  span {
+    display: block;
+    margin-top: 3px;
+    color: #565d64;
+    font-size: 13px;
+  }
+}
+
+.directions-external {
+  display: inline-block;
+  margin-top: 12px;
 }

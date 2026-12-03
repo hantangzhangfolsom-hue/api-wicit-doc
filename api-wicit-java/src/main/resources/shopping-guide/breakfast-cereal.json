@@ -1,0 +1,336 @@
+{
+  "slug": "breakfast-cereal",
+  "name": "Breakfast Cereal",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/BreakfastCereal",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose an approved cereal in a 12–36 oz box or bag. Instant oatmeal packets have their own size rules.",
+    "items": []
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Organic cereal, grits, and hot cereal with added fruit, nuts, sugar, or sweeteners. Other sizes, brands, or varieties."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/BreakfastCereal/cereal.png",
+      "alt": "Cereal bowl"
+    }
+  ],
+  "brands": [],
+  "productGroups": [
+    {
+      "name": "General Mills",
+      "description": "",
+      "products": [
+        {
+          "name": "Cheerios",
+          "details": [
+            "Original, Veggie Blends Apple Strawberry, Veggie Blends Blueberry Banana, Maple Cinnamon Hearty Nut Medley, Multi Grain"
+          ]
+        },
+        {
+          "name": "Bluey",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/BreakfastCereal/GeneralMills/Bluey.jpeg"
+        },
+        {
+          "name": "Chex",
+          "details": [
+            "Blueberry, Cinnamon, Corn, Rice, Wheat"
+          ]
+        },
+        {
+          "name": "Kix",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/BreakfastCereal/GeneralMills/kix.jpeg"
+        },
+        {
+          "name": "Mott’s",
+          "details": [
+            "Apple Cinnamon, Very Berry"
+          ]
+        },
+        {
+          "name": "Total",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/BreakfastCereal/GeneralMills/Total.jpeg"
+        },
+        {
+          "name": "Wheaties",
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/BreakfastCereal/GeneralMills/wheaties.jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Quaker",
+      "description": "",
+      "products": [
+        {
+          "name": "Life",
+          "details": [
+            "Original, Mighty Life Strawberry Blueberry Bliss"
+          ]
+        },
+        {
+          "name": "Oatmeal Squares",
+          "details": [
+            "Brown Sugar, Honey Nut"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kellogg's",
+      "description": "",
+      "products": [
+        {
+          "name": "Corn Flakes"
+        },
+        {
+          "name": "Frosted Mini-Wheats",
+          "details": [
+            "Original, Little Bites Original"
+          ]
+        },
+        {
+          "name": "Raisin Bran"
+        },
+        {
+          "name": "Special K",
+          "details": [
+            "Original, Protein Original Touch of Cinnamon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Grain Berry",
+      "description": "",
+      "products": [
+        {
+          "name": "Apple",
+          "details": [
+            "Cinnamon Toasted Oats"
+          ]
+        },
+        {
+          "name": "Cinnamon",
+          "details": [
+            "Frosted Shredded Wheat"
+          ]
+        },
+        {
+          "name": "Multi-Bran",
+          "details": [
+            "Flakes"
+          ]
+        },
+        {
+          "name": "Original Toasted",
+          "details": [
+            "Oats"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Post",
+      "description": "",
+      "products": [
+        {
+          "name": "Bran Flakes"
+        },
+        {
+          "name": "Grape-Nuts",
+          "details": [
+            "Original, Flakes"
+          ]
+        },
+        {
+          "name": "Great Grains",
+          "details": [
+            "Banana Nut Crunch, Crunchy Pecan, Raisins, Dates & Pecans"
+          ]
+        },
+        {
+          "name": "Honey Bunches of Oats",
+          "details": [
+            "Honey Roasted"
+          ]
+        },
+        {
+          "name": "Raisin Bran"
+        }
+      ]
+    },
+    {
+      "name": "Malt-O-Meal",
+      "description": "",
+      "products": [
+        {
+          "name": "Crispy Rice"
+        },
+        {
+          "name": "Frosted Mini Spooners"
+        },
+        {
+          "name": "Malt-O-Meal",
+          "details": [
+            "Hot Cereal—Original"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mom’s Best",
+      "description": "",
+      "products": [
+        {
+          "name": "Blueberry Wheatfuls"
+        }
+      ]
+    },
+    {
+      "name": "B&G Foods",
+      "description": "",
+      "products": [
+        {
+          "name": "Cream of Wheat",
+          "details": [
+            "Whole Grain"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Store brands and other cereals",
+      "description": "",
+      "products": [
+        {
+          "name": "Corn Puffs",
+          "details": [
+            "Early On",
+            "MIJA"
+          ]
+        },
+        {
+          "name": "Corn Puffs—Berry",
+          "details": [
+            "MIJA"
+          ]
+        },
+        {
+          "name": "Frosted Shredded Wheat",
+          "details": [
+            "Best Yet (Bite Size)",
+            "Essential Everyday (Bite Size)",
+            "First Street (Bite Size)",
+            "Food Club (Bite Size)",
+            "Freedom’s Choice",
+            "Great Value (Bite Size)",
+            "Raley’s (Bite Size)",
+            "Sunny Select (Bite Size)"
+          ]
+        },
+        {
+          "name": "Honey Oat Flakes",
+          "details": [
+            "MIJA",
+            "MIJA (with Almonds)"
+          ]
+        },
+        {
+          "name": "Toasted Oats",
+          "details": [
+            "Best Yet",
+            "Essential Everyday",
+            "First Street",
+            "Food Club",
+            "Freedom’s Choice",
+            "Great Value",
+            "Raley’s",
+            "Signature Select",
+            "Sunny Select"
+          ]
+        },
+        {
+          "name": "Multigrain Toasted Oats",
+          "details": [
+            "Early On",
+            "MIJA"
+          ]
+        },
+        {
+          "name": "Wheat/Bran Flakes",
+          "details": [
+            "Best Yet",
+            "Essential Everyday",
+            "First Street",
+            "Food Club",
+            "Freedom’s Choice",
+            "Great Value",
+            "Raley’s",
+            "WinCo Foods"
+          ]
+        },
+        {
+          "name": "Crispy Rice",
+          "details": [
+            "Best Yet",
+            "Early On",
+            "First Street",
+            "Food Club",
+            "Great Value",
+            "Hospitality",
+            "Hy-Vee",
+            "IGA",
+            "Kroger",
+            "Raley’s",
+            "Red & White",
+            "Signature Select",
+            "Sunny Select",
+            "WinCo Foods"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Instant oatmeal or oats",
+      "description": "11.8–12 oz packages of individual packets. Choose old-fashioned, classic, regular, or original.",
+      "products": [
+        {
+          "name": "Best Yet"
+        },
+        {
+          "name": "Early On"
+        },
+        {
+          "name": "First Street"
+        },
+        {
+          "name": "Food Club"
+        },
+        {
+          "name": "Great Value"
+        },
+        {
+          "name": "Kroger"
+        },
+        {
+          "name": "Mountain View Farm"
+        },
+        {
+          "name": "Signature Select"
+        },
+        {
+          "name": "Stater Bros."
+        },
+        {
+          "name": "Sunny Select"
+        },
+        {
+          "name": "WinCo Foods"
+        }
+      ]
+    }
+  ]
+}

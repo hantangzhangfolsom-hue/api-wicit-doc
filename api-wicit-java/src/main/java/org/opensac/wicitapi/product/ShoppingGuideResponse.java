@@ -15,7 +15,8 @@ public record ShoppingGuideResponse(
         List<String> cannotBuy,
         HelpfulHints helpfulHints,
         List<GuideImage> images,
-        List<Brand> brands
+        List<Brand> brands,
+        List<ProductGroup> productGroups
 ) {
     public record CanBuy(
             String description,
@@ -41,5 +42,17 @@ public record ShoppingGuideResponse(
     public record Brand(
             String name,
             String logoUrl
+    ) {}
+
+    public record ProductGroup(
+            String name,
+            String description,
+            List<GuideProduct> products
+    ) {}
+
+    public record GuideProduct(
+            String name,
+            List<String> details,
+            String imageUrl
     ) {}
 }

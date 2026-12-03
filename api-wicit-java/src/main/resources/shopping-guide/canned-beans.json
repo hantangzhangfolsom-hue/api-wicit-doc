@@ -1,0 +1,25 @@
+{
+  "slug": "canned-beans",
+  "name": "Canned Mature Beans",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/CannedBeans",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose plain or seasoned mature beans, peas, or lentils in 15–16 oz cans. Any brand, regular or low sodium.",
+    "items": [
+      "Examples include black beans, black-eyed peas, chickpeas, lentils, kidney beans, and fat-free refried beans."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Baked beans, organic canned beans, immature peas such as green peas or wax beans, and dry or frozen products.",
+    "Sauced products or added sugar, fat, oil, produce, meat, or artificial, reduced-calorie, or no-calorie sweeteners."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/CannedBeans/canned-beans.png",
+      "alt": "Canned beans"
+    }
+  ],
+  "brands": []
+}

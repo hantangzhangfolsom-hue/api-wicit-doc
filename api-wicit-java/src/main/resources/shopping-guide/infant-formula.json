@@ -1,0 +1,65 @@
+{
+  "slug": "infant-formula",
+  "name": "Infant Formula",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/InfantFormula",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Match the brand, type, package size, and quantity in your WIC Food Balance.",
+    "items": []
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Low-iron or iron-free formula, and any brand, type, or size outside your WIC Food Balance."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantFormula/formula.png",
+      "alt": "Infant Formula"
+    }
+  ],
+  "brands": [],
+  "productGroups": [
+    {
+      "name": "Formula options",
+      "description": "Your WIC Food Balance determines which formula you can buy.",
+      "products": [
+        {
+          "name": "Enfamil Infant",
+          "details": [
+            "12.5 oz powder or 13 oz liquid concentrate"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantFormula/Enfamil_Infant.png"
+        },
+        {
+          "name": "Similac Soy Isomil",
+          "details": [
+            "12.4 oz powder or 13 oz liquid concentrate"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantFormula/Similac_Soy_Isomil.png"
+        },
+        {
+          "name": "Enfamil Reguline",
+          "details": [
+            "12.4 oz powder"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantFormula/Enfamil_Reguline.png"
+        },
+        {
+          "name": "Enfamil Gentlease",
+          "details": [
+            "12.4 oz powder"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantFormula/Enfamil_Gentlease.png"
+        },
+        {
+          "name": "Enfamil AR",
+          "details": [
+            "12.9 oz powder"
+          ],
+          "imageUrl": "https://docs.wic.ca.gov/images/WicShoppingGuide/InfantFormula/Enfamil_AR.png"
+        }
+      ]
+    }
+  ]
+}

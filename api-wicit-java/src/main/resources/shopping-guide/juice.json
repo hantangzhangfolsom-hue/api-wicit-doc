@@ -1,0 +1,26 @@
+{
+  "slug": "juice",
+  "name": "Bottled Juice and Concentrate Juice",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/BottledJuice",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Any brand of unsweetened, pasteurized juice is allowed in the approved flavors and sizes. Look for 100% juice and at least 80% vitamin C on the front.",
+    "items": [
+      "Ready-to-drink bottles of 64 oz, or 11.5, 12, or 16 oz containers of frozen or shelf-stable concentrate.",
+      "Apple, cranberry, grape, grapefruit, orange, pineapple, prune, tomato, vegetable, or blends named for eligible flavors.",
+      "Added calcium or vitamin D is allowed. Orange and white grapefruit juice are exempt from the front-label vitamin C requirement."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Refrigerated, organic, diet, or light juice. Cider, unauthorized flavors or sizes, and juice with other added supplements."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/BottledJuice/Juice.png",
+      "alt": "Juice bottles"
+    }
+  ],
+  "brands": []
+}

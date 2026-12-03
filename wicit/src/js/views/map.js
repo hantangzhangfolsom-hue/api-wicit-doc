@@ -5,6 +5,8 @@ import { addNotification, STATUSES } from "../lib/notifications.js";
 import { apiUrl, mapboxIntegrationUrl } from "../lib/config.js";
 import { t } from "../i18n/index.js";
 import { escapeHtml } from "../lib/utility.js";
+import { basePath } from "../lib/paths.js";
+import { initMapDirections, MapDirectionsView } from "./map-directions.js";
 
 const DEFAULT_ZOOM = 13;
 const MAX_ZOOM = 18;
@@ -12,22 +14,6 @@ const MIN_ZOOM = 10;
 
 /** How long to wait on the vendors API, in milliseconds. */
 const REQUEST_TIMEOUT = 10000;
-
-/**
- * Create a request timeout signal, including support for browsers without AbortSignal.timeout.
- *
- * @param {number} timeout - Timeout in milliseconds.
- * @returns {AbortSignal}
- */
-function createTimeoutSignal(timeout) {
-  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-    return AbortSignal.timeout(timeout);
-  }
-
-  const controller = new AbortController();
-  setTimeout(() => controller.abort(), timeout);
-  return controller.signal;
-}
 
 /** @type {[number, number]} Default map center used until geolocation resolves. */
 const DEFAULT_CENTER = [38.5556, -121.4689];
@@ -110,6 +96,8 @@ function normalizeVendor(record) {
     city: clean(record.city),
     zip: clean(record.zip),
     county: clean(record.county),
+    phone: clean(record.phone),
+    hours: clean(record.hours),
     lat: parseFloat(record.latitude),
     lng: parseFloat(record.longitude),
   };
@@ -121,13 +109,31 @@ function normalizeVendor(record) {
  * @returns {string} HTML for the map container.
  */
 export function MapView() {
-  return `<div id="map-container" class="loading"></div>`;
+  return `
+    <div class="store-map-layout">
+      <div id="map-container" class="loading" aria-label="${t("map.mapLabel")}"></div>
+      <aside class="store-panel" aria-label="${t("map.locationsPanel")}">
+        <div id="map-browse">
+        <label for="map-location-type">${t("map.locationType")}</label>
+        <select id="map-location-type">
+          <option value="stores">${t("map.storeHeading")}</option>
+          <option value="offices">${t("map.officeHeading")}</option>
+        </select>
+        <h2 id="store-list-heading">${t("map.storeHeading")}</h2>
+        <p id="map-area-description">${t("map.storeArea")}</p>
+        <p id="office-source" hidden></p>
+        <p id="location-status" role="status">${t("map.locating")}</p>
+        <button id="store-locate" type="button">${t("map.useLocation")}</button>
+        <div id="store-results" aria-live="polite"><p>${t("map.storesLoading")}</p></div>
+        </div>
+        ${MapDirectionsView()}
+      </aside>
+    </div>`;
 }
 
 /**
- * Initialize the Leaflet map after {@link MapView} is in the DOM. Renders
- * regardless of Mapbox configuration; the base tile layer is added only when a
- * usable tile template is present.
+ * Initialize the Leaflet map after {@link MapView} is in the DOM.
+ * Use OpenStreetMap streets when no usable Mapbox template is configured.
  */
 export function initMapView() {
   const container = document.querySelector("#map-container");
@@ -138,7 +144,22 @@ export function initMapView() {
     container.classList.remove("loading");
   }
 
+  const results = document.querySelector("#store-results");
+  const locationStatus = document.querySelector("#location-status");
+  const locateButton = document.querySelector("#store-locate");
   let pinIcon, markerIcon, map, userMarker, vendorLayer;
+  let request = null;
+  let places = [];
+  let locating = false;
+  let officeDirectory = null;
+  const locationType = document.querySelector("#map-location-type");
+  const officeSource = document.querySelector("#office-source");
+  const officeIcon = L.divIcon({
+    className: "wic-office-marker",
+    html: "W",
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+  });
 
   // Any throw during setup would otherwise leave the container stuck on its
   // loading spinner with nothing surfaced to the user or the console.
@@ -158,12 +179,16 @@ export function initMapView() {
     if (isTileTemplate(mapboxIntegrationUrl)) {
       new L.TileLayer(mapboxIntegrationUrl, {
         maxZoom: MAX_ZOOM,
-        minZoom: MIN_ZOOM,
         detectRetina: true,
+      }).addTo(map);
+    } else {
+      new L.TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: MAX_ZOOM,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
     }
 
-    userMarker = new L.Marker(DEFAULT_CENTER, { icon: pinIcon }).addTo(map);
     vendorLayer = new L.LayerGroup().addTo(map);
     observeContainerSize(map, container);
   } catch (error) {
@@ -176,7 +201,42 @@ export function initMapView() {
     return;
   }
 
-  const seenVendors = new Set();
+  const directions = initMapDirections(
+    map,
+    container,
+    document.querySelector("#map-browse"),
+    updateNearbyLocations,
+  );
+
+  locationType.addEventListener("change", () => {
+    const offices = locationType.value === "offices";
+    document.querySelector("#store-list-heading").textContent = t(
+      offices ? "map.officeHeading" : "map.storeHeading",
+    );
+    document.querySelector("#map-area-description").textContent = t(
+      offices ? "map.officeArea" : "map.storeArea",
+    );
+    officeSource.hidden = !offices;
+    vendorLayer.clearLayers();
+    places = [];
+    updateNearbyLocations();
+  });
+
+  locateButton.addEventListener("click", () => geolocate({ forceUpdate: true }));
+  results.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-store-index]");
+    if (button) {
+      places[Number(button.dataset.storeIndex)]?.marker.openPopup();
+      container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    const routeButton = event.target.closest("[data-directions-index]");
+    if (routeButton) {
+      const place = places[Number(routeButton.dataset.directionsIndex)];
+      if (place) directions.open(place.destination);
+    }
+    if (event.target.closest("[data-retry-stores]")) updateNearbyLocations();
+  });
 
   addLocateControl(map, () => geolocate({ forceUpdate: true }));
 
@@ -186,107 +246,153 @@ export function initMapView() {
    * @param {{ forceUpdate?: boolean }} [options]
    */
   function geolocate(options) {
-    getPosition(options).then(
-      (position) => {
-        stopLoading();
-        const latlng = [position.coords.latitude, position.coords.longitude];
-        map.setView(latlng, DEFAULT_ZOOM);
-        userMarker.setLatLng(latlng);
-      },
-      (error) => {
-        const message =
-          error && error.code === error.PERMISSION_DENIED
-            ? t("map.geolocationDenied")
-            : t("map.geolocationFailed");
-        addNotification({ message, status: STATUSES.ERROR });
-        stopLoading();
-      },
-    );
-  }
-
-  let prevBounds = null;
-
-  /**
-   * Fetch and render vendors within the current viewport bounds.
-   * */
-  function updateNearbyLocations() {
-    const bounds = map.getBounds();
-    if (prevBounds && prevBounds.contains(bounds)) {
-      stopLoading();
-      return;
-    }
-    prevBounds = bounds;
-
-    const url = apiUrl("/api/vendors/in-bounds", {
-      west: bounds.getWest(),
-      south: bounds.getSouth(),
-      east: bounds.getEast(),
-      north: bounds.getNorth(),
-      limit: 1000,
-    });
-
-    fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: createTimeoutSignal(REQUEST_TIMEOUT),
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-        return response.json();
-      })
-      .then((records) => {
-        renderVendors(records.map(normalizeVendor));
-        stopLoading();
-      })
-      .catch(() => {
-        // Let the next pan or zoom retry this area.
-        prevBounds = null;
-        addNotification({
-          message: t("map.locationsFailed"),
-          status: STATUSES.ERROR,
-        });
+    if (locating) return;
+    locating = true;
+    locateButton.disabled = true;
+    locationStatus.textContent = t("map.locating");
+    getPosition(options)
+      .then(
+        (position) => {
+          if (!container.isConnected) return;
+          const latlng = [position.coords.latitude, position.coords.longitude];
+          if (!userMarker) userMarker = new L.Marker(latlng, { icon: pinIcon }).addTo(map);
+          userMarker.setLatLng(latlng);
+          if (!directions.isOpen()) map.setView(latlng, DEFAULT_ZOOM);
+          locationStatus.textContent = t("map.locationFound");
+        },
+        (error) => {
+          if (!container.isConnected) return;
+          locationStatus.textContent = t(
+            error?.code === 1 ? "map.locationPermissionHelp" : "map.locationUnavailable",
+          );
+        },
+      )
+      .finally(() => {
+        locating = false;
+        locateButton.disabled = false;
         stopLoading();
       });
   }
 
-  /**
-   * Add a marker for each vendor.
-   *
-   * @param {object[]} vendors - Normalized vendor records.
-   */
-  function renderVendors(vendors) {
-    vendors.forEach(addVendorMarker);
-  }
-
-  /**
-   * Add a single vendor marker, deduping by a name-derived key and skipping
-   * records without valid coordinates.
-   *
-   * @param {object} vendor - A normalized vendor record.
-   */
-  function addVendorMarker(vendor) {
-    const key = vendor.name.replace(/\W/g, "");
-    if (!key || seenVendors.has(key)) return;
-    seenVendors.add(key);
-    if (Number.isNaN(vendor.lat) || Number.isNaN(vendor.lng)) return;
-
-    let address = vendor.address;
-    if (vendor.secondAddress && vendor.secondAddress.indexOf('"') < 0) {
-      address += ` ${vendor.secondAddress}`;
+  /** Keep the list and markers in sync with the latest visible map area. */
+  async function updateNearbyLocations() {
+    request?.abort();
+    if (!container.isConnected) {
+      map.remove();
+      return;
     }
-    address += `, ${vendor.city} ${vendor.zip}`;
-
-    const directions = `https://maps.google.com?saddr=Current+Location&daddr=${encodeURIComponent(address)}`;
-    const popup = `
-      <h3>${escapeHtml(vendor.name)}</h3>
-      <p class="address">${escapeHtml(address)}</p>
-      <p class="directions">
-        <a href="${directions}" target="_blank" rel="noopener">${t("map.directions")}</a>
-      </p>
-    `;
-
-    new L.Marker([vendor.lat, vendor.lng], { icon: markerIcon })
-      .bindPopup(popup)
-      .addTo(vendorLayer);
+    if (directions.isOpen()) return;
+    const controller = new AbortController();
+    request = controller;
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+    const bounds = map.getBounds();
+    const offices = locationType.value === "offices";
+    results.setAttribute("aria-busy", "true");
+    results.innerHTML = `<p>${t(offices ? "map.officesLoading" : "map.storesLoading")}</p>`;
+    try {
+      let records;
+      if (offices) {
+        if (!officeDirectory) {
+          const response = await fetch(basePath("data/wic-offices.json"), {
+            signal: controller.signal,
+          });
+          if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+          const directory = await response.json();
+          if (!Array.isArray(directory.offices)) throw new Error("Invalid office directory");
+          officeDirectory = directory;
+        }
+        records = officeDirectory.offices;
+      } else {
+        const response = await fetch(
+          apiUrl("/api/vendors/in-bounds", {
+            west: bounds.getWest(),
+            south: bounds.getSouth(),
+            east: bounds.getEast(),
+            north: bounds.getNorth(),
+            limit: 1000,
+          }),
+          { headers: { Accept: "application/json" }, signal: controller.signal },
+        );
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+        records = await response.json();
+      }
+      if (request !== controller || !container.isConnected) return;
+      if (offices) {
+        officeSource.innerHTML = `<a href="https://myfamily.wic.ca.gov/Home/WICOfficeGrocer" target="_blank" rel="noopener">${t("map.officeSource")}</a> · ${t("map.officeRetrieved", { date: officeDirectory.retrievedAt })}`;
+      }
+      const unique = new Map();
+      for (const record of records) {
+        const vendor = normalizeVendor(record);
+        if (
+          !vendor.name ||
+          !Number.isFinite(vendor.lat) ||
+          !Number.isFinite(vendor.lng) ||
+          !bounds.contains([vendor.lat, vendor.lng])
+        )
+          continue;
+        const key = JSON.stringify([vendor.name, vendor.address, vendor.lat, vendor.lng]);
+        unique.set(key, vendor);
+      }
+      const center = map.getCenter();
+      const vendors = [...unique.values()].sort(
+        (a, b) => center.distanceTo([a.lat, a.lng]) - center.distanceTo([b.lat, b.lng]),
+      );
+      vendorLayer.clearLayers();
+      places = [];
+      results.innerHTML = vendors.length
+        ? `<ol class="store-list">${vendors
+            .map((vendor, index) => {
+              const address = [
+                vendor.address,
+                vendor.secondAddress,
+                `${vendor.city} ${vendor.zip}`.trim(),
+              ]
+                .filter(Boolean)
+                .join(", ");
+              const destination = {
+                name: vendor.name,
+                address,
+                latitude: vendor.lat,
+                longitude: vendor.lng,
+              };
+              const details = offices
+                ? `${vendor.phone ? `<p class="office-phone">${escapeHtml(vendor.phone)}</p>` : ""}
+                   ${vendor.hours ? `<details class="office-hours"><summary>${t("map.officeHours")}</summary><p>${escapeHtml(vendor.hours)}</p></details>` : ""}`
+                : "";
+              const popup = `<h3>${escapeHtml(vendor.name)}</h3><p class="address">${escapeHtml(address)}</p>${offices && vendor.phone ? `<p>${escapeHtml(vendor.phone)}</p>` : ""}
+                <p class="directions"><button type="button" data-popup-directions>${t("map.directions")}</button></p>`;
+              const marker = L.marker([vendor.lat, vendor.lng], {
+                icon: offices ? officeIcon : markerIcon,
+                title: vendor.name,
+              })
+                .bindPopup(popup)
+                .addTo(vendorLayer);
+              marker.on("popupopen", ({ popup }) => {
+                popup
+                  .getElement()
+                  .querySelector("[data-popup-directions]")
+                  .addEventListener("click", () => directions.open(destination), { once: true });
+              });
+              places.push({ marker, destination });
+              return `<li><h3>${escapeHtml(vendor.name)}</h3><p>${escapeHtml(address)}</p>${details}
+            <div class="store-actions"><button type="button" data-store-index="${index}">${t("map.showOnMap")}</button>
+            <button type="button" data-directions-index="${index}">${t("map.directions")}</button></div></li>`;
+            })
+            .join("")}</ol>`
+        : `<p>${t(offices ? "map.officesEmpty" : "map.storesEmpty")}</p>`;
+    } catch {
+      if (request !== controller || !container.isConnected) return;
+      vendorLayer.clearLayers();
+      places = [];
+      results.innerHTML = `<p role="alert">${t(offices ? "map.officesFailed" : "map.locationsFailed")}</p>
+        <button type="button" data-retry-stores>${t("map.retryStores")}</button>`;
+    } finally {
+      clearTimeout(timeout);
+      if (request === controller) {
+        results.removeAttribute("aria-busy");
+        stopLoading();
+      }
+    }
   }
 
   map.on("moveend", updateNearbyLocations);
@@ -305,7 +411,9 @@ function addLocateControl(map, onClick) {
   const LocateControl = L.Control.extend({
     options: { position: "bottomright" },
     onAdd() {
-      const container = L.DomUtil.create("div", "locate-control");
+      const container = L.DomUtil.create("button", "locate-control");
+      container.type = "button";
+      container.setAttribute("aria-label", t("map.locateTitle"));
       container.title = t("map.locateTitle");
       L.DomEvent.on(container, "click", (e) => {
         L.DomEvent.stop(e);

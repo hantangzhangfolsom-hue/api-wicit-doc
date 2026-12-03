@@ -1,0 +1,27 @@
+{
+  "slug": "cheese",
+  "name": "Cheese",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/Cheese",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose a 16 or 32 oz package of an eligible cheese. Any brand is allowed if it is made in the USA from pasteurized milk. Regular or low sodium and lowfat, reduced fat, or nonfat are allowed.",
+    "items": [
+      "Blocks or rounds of cheddar, Colby, Jack, mozzarella, or a blend of eligible cheeses such as Colby-Jack.",
+      "Cheddar can be white, yellow, or orange and can be mild, medium, sharp, or longhorn.",
+      "Individually wrapped mozzarella string cheese sticks."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Shredded, crumbled, sliced, grated, or diced cheese, or cheese from the deli.",
+    "Organic cheese, cheese with added herbs or peppers, and other varieties, sizes, or forms."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/Cheese/Cheese.png",
+      "alt": "Block of cheese"
+    }
+  ],
+  "brands": []
+}

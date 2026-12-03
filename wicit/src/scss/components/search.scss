@@ -34,3 +34,37 @@
   text-transform: capitalize;
   color: rgba($brand-text, 0.6);
 }
+
+.food-search-field {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 8px 0 18px;
+
+  #search-input {
+    min-width: 0;
+    margin: 0;
+  }
+
+  button {
+    min-width: auto;
+    width: auto;
+    margin: 0;
+    padding-inline: 16px;
+  }
+}
+
+#barcode-photo {
+  margin-top: 8px;
+}
+
+#barcode-help,
+#barcode-status {
+  margin: 8px 0 14px;
+  font-size: 0.9rem;
+}
+
+.barcode-match {
+  font-weight: 700;
+  color: #394724;
+}

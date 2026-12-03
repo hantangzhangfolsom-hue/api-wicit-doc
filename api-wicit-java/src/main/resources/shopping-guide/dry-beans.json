@@ -1,0 +1,25 @@
+{
+  "slug": "dry-beans",
+  "name": "Dry Beans, Peas, or Lentils",
+  "sourceUrl": "https://myfamily.wic.ca.gov/WicShoppingGuide/DryBeans",
+  "sourceLastUpdated": "2026-05-29",
+  "canBuy": {
+    "description": "Choose packaged dry beans, peas, or lentils in 16, 32, or 64 oz sizes. Any brand and variety, including organic, is allowed.",
+    "items": [
+      "Examples include black beans, chickpeas, lentils, pinto beans, and split peas."
+    ]
+  },
+  "conditionalPurchases": null,
+  "cannotBuy": [
+    "Bulk, canned, or frozen products, soy nuts, and flavored soup mixes.",
+    "Added produce, meat, oils, fats, sugars, sweeteners, or seasoning."
+  ],
+  "helpfulHints": null,
+  "images": [
+    {
+      "url": "https://docs.wic.ca.gov/images/WicShoppingGuide/DryBeans/dry-beans-peas-lentils.png",
+      "alt": "Dry beans peas lentils packages"
+    }
+  ],
+  "brands": []
+}

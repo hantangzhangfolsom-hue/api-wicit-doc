@@ -3,12 +3,17 @@ import { apiUrl } from "../lib/config.js";
 import { basePath } from "../lib/paths.js";
 import { escapeHtml } from "../lib/utility.js";
 
-const GUIDES = [
-  { slug: "milk", name: "shoppingGuide.milk", description: "shoppingGuide.milkDescription" },
+const FOOD_GROUPS = [
+  { name: "milkAndAlternatives", foods: ["milk", "cheese", "yogurt", "plant-based-milk"] },
+  { name: "grains", foods: ["whole-grains", "breakfast-cereal"] },
+  { name: "produceAndJuice", foods: ["fruits-and-vegetables", "juice"] },
   {
-    slug: "infant-fruits",
-    name: "shoppingGuide.infantFruits",
-    description: "shoppingGuide.infantDescription",
+    name: "protein",
+    foods: ["eggs", "tofu", "peanut-butter", "dry-beans", "canned-beans", "canned-fish"],
+  },
+  {
+    name: "infantFoods",
+    foods: ["infant-fruits", "infant-cereal", "infant-meats", "infant-formula"],
   },
 ];
 
@@ -48,7 +53,7 @@ function renderBrands(brands = []) {
   return `
     <section class="guide-panel guide-brands" aria-labelledby="guide-brands-heading">
       <div class="guide-panel-heading">
-        <h3 id="guide-brands-heading">${t("shoppingGuide.brands")}</h3>
+        <h3 id="guide-brands-heading" tabindex="-1">${t("shoppingGuide.brands")}</h3>
         <span class="guide-count">${brands.length}</span>
       </div>
       <div class="guide-brand-grid">
@@ -66,30 +71,69 @@ function renderBrands(brands = []) {
     </section>`;
 }
 
+function renderProductGroups(groups) {
+  if (!groups?.length) return "";
+
+  return `
+    <section class="guide-panel guide-brands" aria-labelledby="guide-products-heading">
+      <h3 id="guide-products-heading" tabindex="-1">${t("shoppingGuide.products")}</h3>
+      <div class="guide-product-groups" lang="en" dir="ltr">
+        ${groups
+          .map(
+            (group) => `
+          <details class="guide-product-group"${groups.length === 1 ? " open" : ""}>
+            <summary>${escapeHtml(group.name)}</summary>
+            ${group.description ? `<p>${escapeHtml(group.description)}</p>` : ""}
+            <ul class="guide-product-list">
+              ${group.products
+                .map((product) => {
+                  const image = safeUrl(product.imageUrl);
+                  return `
+                    <li>
+                      ${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy" />` : ""}
+                      <div>
+                        <strong>${escapeHtml(product.name)}</strong>
+                        ${renderList(product.details ?? [])}
+                      </div>
+                    </li>`;
+                })
+                .join("")}
+            </ul>
+          </details>`,
+          )
+          .join("")}
+      </div>
+    </section>`;
+}
+
 function renderGuide(guide) {
   const conditional = guide.conditionalPurchases;
   const hints = guide.helpfulHints;
   const source = safeUrl(guide.sourceUrl);
-  // Milk's first image introduces the category; the remaining illustrations explain shopping tips.
-  const hasHero = guide.slug === "milk" && guide.images?.length;
+  // Infant fruits only has a shopping-tip illustration.
+  const hasHero = guide.slug !== "infant-fruits" && guide.images?.length;
   const hintImages = hasHero ? guide.images.slice(1) : guide.images;
+  const brandSection = guide.productGroups?.length
+    ? "guide-products-heading"
+    : guide.brands?.length
+      ? "guide-brands-heading"
+      : "";
 
   return `
     <article class="guide-article">
       <header class="guide-article-header">
         <div>
-          <p class="guide-eyebrow">${t("shoppingGuide.categoryLabel")}</p>
           <h2 id="guide-title">${escapeHtml(guide.name)}</h2>
           <p class="guide-source-date">${t("shoppingGuide.updated")}
             <time datetime="${escapeHtml(guide.sourceLastUpdated)}">${escapeHtml(guide.sourceLastUpdated)}</time>
           </p>
+          ${brandSection ? `<a class="guide-brand-link" href="#${brandSection}">${t("shoppingGuide.jumpToBrands")}</a>` : ""}
         </div>
         ${hasHero ? `<div class="guide-hero-image">${renderImages([guide.images[0]])}</div>` : ""}
       </header>
 
       <div class="guide-rules-grid">
         <section class="guide-panel guide-can-buy" aria-labelledby="guide-can-buy-heading">
-          <p class="guide-rule-label"><span aria-hidden="true">✓</span> ${t("shoppingGuide.allowed")}</p>
           <h3 id="guide-can-buy-heading">${t("shoppingGuide.canBuy")}</h3>
           <div lang="en" dir="ltr">
             <p class="guide-rule-summary">${escapeHtml(guide.canBuy.description)}</p>
@@ -98,7 +142,6 @@ function renderGuide(guide) {
         </section>
 
         <section class="guide-panel guide-cannot-buy" aria-labelledby="guide-cannot-buy-heading">
-          <p class="guide-rule-label"><span aria-hidden="true">×</span> ${t("shoppingGuide.notAllowed")}</p>
           <h3 id="guide-cannot-buy-heading">${t("shoppingGuide.cannotBuy")}</h3>
           <div lang="en" dir="ltr">${renderList(guide.cannotBuy)}</div>
         </section>
@@ -117,6 +160,7 @@ function renderGuide(guide) {
       }
 
       ${renderBrands(guide.brands)}
+      ${renderProductGroups(guide.productGroups)}
 
       ${
         hints
@@ -146,33 +190,39 @@ export function ShoppingGuideView({ params = {} } = {}) {
   return `
     <div id="content" class="shopping-guide-page">
       <header class="guide-page-header">
-        <p class="guide-eyebrow">${t("shoppingGuide.eyebrow")}</p>
         <h1>${t("shoppingGuide.pageTitle")}</h1>
         <p class="guide-page-intro">${t("shoppingGuide.intro")}</p>
         <a class="guide-search-link" href="${basePath("/search")}" data-nav="/search">${t("shoppingGuide.backToSearch")} <span aria-hidden="true">→</span></a>
       </header>
 
-      <nav class="guide-category-nav" aria-label="${escapeHtml(t("shoppingGuide.chooseCategory"))}">
-        ${GUIDES.map(
-          (guide, index) => `
-            <a href="${basePath(`/shopping-guide/${guide.slug}`)}"
-              data-nav="/shopping-guide/${guide.slug}"
-              class="guide-category${guide.slug === slug ? " is-selected" : ""}"
-              ${guide.slug === slug ? 'aria-current="page"' : ""}>
-              <span class="guide-category-number" aria-hidden="true">0${index + 1}</span>
-              <span>
-                <strong>${t(guide.name)}</strong>
-                <span class="guide-category-description">${t(guide.description)}</span>
-              </span>
-              <span class="guide-category-arrow" aria-hidden="true">→</span>
-            </a>`,
-        ).join("")}
-      </nav>
-
-      <p class="guide-language-note">${t("shoppingGuide.languageNote")}</p>
-      <section id="shopping-guide" aria-live="polite" aria-busy="true">
-        <div class="guide-status"><p>${t("shoppingGuide.loading")}</p></div>
-      </section>
+      <div class="guide-layout">
+        <nav class="guide-category-nav" aria-label="${escapeHtml(t("shoppingGuide.chooseCategory"))}">
+          <a class="guide-skip" href="#guide-rules">${t("shoppingGuide.skipCategories")}</a>
+          ${FOOD_GROUPS.map(
+            ({ name, foods }) => `
+            <section class="guide-food-group">
+              <h2>${t(`shoppingGuide.group.${name}`)}</h2>
+              <ul>
+                ${foods
+                  .map(
+                    (food) => `
+                  <li><a href="${basePath(`/shopping-guide/${food}`)}"
+                    data-nav="/shopping-guide/${food}"
+                    class="guide-category${food === slug ? " is-selected" : ""}"
+                    ${food === slug ? 'aria-current="page"' : ""}>${t(`shoppingGuide.food.${food}`)}</a></li>`,
+                  )
+                  .join("")}
+              </ul>
+            </section>`,
+          ).join("")}
+        </nav>
+        <div id="guide-rules" tabindex="-1">
+          <p class="guide-language-note">${t("shoppingGuide.languageNote")}</p>
+          <section id="shopping-guide" aria-live="polite" aria-busy="true">
+            <div class="guide-status"><p>${t("shoppingGuide.loading")}</p></div>
+          </section>
+        </div>
+      </div>
     </div>`;
 }
 
@@ -183,7 +233,7 @@ export async function initShoppingGuide({ params = {} } = {}) {
   if (!container) return;
 
   const slug = params.slug || "milk";
-  if (!GUIDES.some((guide) => guide.slug === slug)) {
+  if (!FOOD_GROUPS.some(({ foods }) => foods.includes(slug))) {
     container.innerHTML = `<div class="guide-status" role="alert"><h2>${t("shoppingGuide.notFound")}</h2><p>${t("shoppingGuide.chooseAnother")}</p></div>`;
     container.setAttribute("aria-busy", "false");
     return;
@@ -203,6 +253,14 @@ export async function initShoppingGuide({ params = {} } = {}) {
     const guide = await response.json();
     if (controller.signal.aborted || !container.isConnected) return;
     container.innerHTML = renderGuide(guide);
+    container.querySelector(".guide-brand-link")?.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const heading = container.querySelector(event.currentTarget.hash);
+      if (!heading) return;
+      event.preventDefault();
+      heading.scrollIntoView();
+      heading.focus({ preventScroll: true });
+    });
   } catch (error) {
     if (controller.signal.aborted || !container.isConnected) return;
     console.error(`Shopping guide failed for ${slug}:`, error);
